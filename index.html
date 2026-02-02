@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Нэг асуулт...</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff8fcf,#ffd6ea);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:360px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+  animation:pop 1s ease;
+}
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+h2{color:#ff4d88}
+button{
+  padding:12px 24px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  margin:10px;
+  cursor:pointer;
+  position:relative;
+}
+.yes{background:#ff4d88;color:white}
+.no{background:#ddd;position:absolute}
+input{
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+.heart{
+  position:fixed;
+  top:-10%;
+  color:#ff4d88;
+  animation:fall 5s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(120vh);opacity:0}
+}
+.secret{
+  margin-top:15px;
+  font-size:14px;
+  color:#888;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h2>Нэг асуулт байна...</h2>
+  <p id="text"></p>
+  <input id="name" placeholder="Нэрээ бичээрэй 💌"><br>
+  <button class="yes" onclick="start()">Үргэлжлүүлэх</button>
+</div>
+
+<script>
+const msg="Би чамд хайртай... Харин чи надад хайртай юу?";
+let i=0;
+
+function typeText(){
+  if(i<msg.length){
+    document.getElementById("text").innerHTML+=msg.charAt(i);
+    i++; setTimeout(typeText,60);
+  }
+}
+setTimeout(typeText,800);
+
+function start(){
+  const n=document.getElementById("name").value||"Чи";
+  document.getElementById("card").innerHTML=`
+    <h2>${n} 💖</h2>
+    <p>Надад хайртай юу?</p>
+    <button class="yes" onclick="yes('${n}')">Yes</button>
+    <button class="no" id="no">No</button>
+  `;
+  dodge();
+}
+
+function yes(n){
+  hearts();
+  document.getElementById("card").innerHTML=`
+    <h2>❤️ ${n}</h2>
+    <p><b>У.Буянзул би чамайг авч суунадаа</b><br><br>
+    Өнөөдрөөс бидний түүх эхэллээ ✨</p>
+
+    <div class="secret" onclick="openSecret()">🔒 Нууц мессеж</div>
+  `;
+}
+
+function openSecret(){
+  document.getElementById("card").innerHTML=`
+    <h2>🔐 Нууц</h2>
+    <p>Password оруулна уу</p>
+    <input id="pw" type="password" placeholder="••••••••"><br>
+    <button class="yes" onclick="checkPw()">Нээх</button>
+  `;
+}
+
+function checkPw(){
+  const pw=document.getElementById("pw").value;
+  if(pw==="11301015"){
+    document.getElementById("card").innerHTML=`
+      <h2>💖</h2>
+      <p><b>Чи хийхийг зөвшөөрвөл<br>би хэзээ ч бэлэн</b></p>
+    `;
+  } else {
+    document.getElementById("card").innerHTML=`
+      <h2>😅</h2>
+      <p>Нууц биш хүн байна</p>
+      <button onclick="openSecret()">Дахиад оролдох</button>
+    `;
+  }
+}
+
+function dodge(){
+  const no=document.getElementById("no");
+  no.addEventListener("mouseover",()=>{
+    no.style.left=Math.random()*200+"px";
+    no.style.top=Math.random()*200+"px";
+  });
+}
+
+function hearts(){
+  for(let i=0;i<35;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(14+Math.random()*20)+"px";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
